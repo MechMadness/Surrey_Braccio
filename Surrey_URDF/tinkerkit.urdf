@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<robot name="visual">
+
+  <material name="gray">
+    <color rgba="0.3 0.3 0.3 1"/>
+  </material>
+  <material name="orange">
+    <color rgba="0.8 0.084 0 1"/>
+  </material>
+  <material name="white">
+    <color rgba="0.8 0.8 0.8 1"/>
+  </material>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="./floor.stl"/>
+      </geometry>
+      <material name="gray"/> 
+    </visual>
+  </link>
+
+  <link name="link1">
+    <visual>
+      <geometry>
+        <mesh filename="./base.stl"/>
+      </geometry>
+      <material name="orange"/> 
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="link2">
+    <visual>
+      <geometry>
+        <mesh filename="./shoulder.stl"/>
+      </geometry>
+      <material name="orange"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="link3">
+    <visual>
+      <geometry>
+        <mesh filename="./elbow.stl"/>
+      </geometry>
+      <material name="orange"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="link4">
+    <visual>
+      <geometry>
+        <mesh filename="./wrist_pitch.stl"/>
+      </geometry>
+      <material name="orange"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+  
+  <link name="link5">
+    <visual>
+      <geometry>
+        <mesh filename="./wrist_roll.stl"/>
+      </geometry>
+      <material name="white"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="gripper_base">
+    <visual>
+      <geometry>
+        <mesh filename="./gripper_base.stl"/>
+      </geometry>
+      <material name="white"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="gripper_fix">
+    <visual>
+      <geometry>
+        <mesh filename="./gripper_fix.stl"/>
+      </geometry>
+      <material name="white"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <link name="gripper_movable">
+    <visual>
+      <geometry>
+        <mesh filename="./gripper_movable.stl"/>
+      </geometry>
+      <material name="white"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/> 
+    </visual>
+  </link>
+
+  <joint name="base" type="revolute">
+    <axis xyz="0 0 -1"/>
+    <limit effort="1000.0" lower="0.0" upper="3.141592653589793" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0085"/>
+    <parent link="base_link"/>
+    <child link="link1"/>
+  </joint>
+
+  <joint name="shoulder" type="revolute">
+    <axis xyz="1 0 0"/>
+    <limit effort="1000.0" lower="-1.0472" upper="1.0472" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0682"/>   
+    <parent link="link1"/>
+    <child link="link2"/>
+  </joint>
+
+   <joint name="elbow" type="revolute">
+    <axis xyz="1 0 0"/>
+    <limit effort="1000.0" lower="-1.74533" upper="1.74533" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.1252"/>
+    <parent link="link2"/>
+    <child link="link3"/>
+  </joint>
+
+  <joint name="wrist_pitch" type="revolute">
+    <axis xyz="1 0 0"/>
+    <limit effort="1000.0" lower="-1.74533" upper="1.74533" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.1252"/>
+    <parent link="link3"/>
+    <child link="link4"/>
+  </joint>
+
+  <joint name="wrist_roll" type="revolute">
+    <axis xyz="0 0 -1"/>
+    <limit effort="1000.0" lower="0.0" upper="3.141592653589793" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="0 0.0032 0.061478"/>
+    <parent link="link4"/>
+    <child link="link5"/>
+  </joint>
+
+  <joint name="gripper_base" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <parent link="link5"/>
+    <child link="gripper_base"/>
+  </joint>
+
+  <joint name="gripper_fix" type="fixed">
+    <origin rpy="0 0 0" xyz="0.012 -0.0143 0.0337"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_fix"/>
+  </joint>
+
+  <joint name="gripper_movable" type="revolute">
+    <axis xyz="0 -1 0"/>
+    <limit effort="1000.0" lower="0" upper="1.13446" velocity="4.0"/>
+    <origin rpy="0 0 0" xyz="-0.012 -0.0143 0.0337"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_movable"/>
+  </joint>
+  
+</robot>
