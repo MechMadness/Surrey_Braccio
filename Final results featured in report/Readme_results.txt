@@ -1,0 +1,2 @@
+These .mat files are the results, drag them into the matlab workspace to load them and use data interpreter scripts on.
+The additional folders in this folder show some already done results from the used data interpreter scripts, the exact ones used in the report.
